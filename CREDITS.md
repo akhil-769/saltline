@@ -1,6 +1,6 @@
 # Credits and licences
 
-The maps, props, textures, sky, sounds, music and interface are made by the game's own code, apart from the surfaces listed under Textures. The soldiers and most guns are adapted from the free models listed below; `tools/convert.mjs` turns the original files into `public/gear`.
+The maps, props, textures, sky, music, interface and most sounds are made by the game's own code, apart from what is listed under Textures and Sounds. The soldiers and most guns are adapted from the free models listed below; `tools/convert.mjs` turns the original files into `public/gear`.
 
 | What | Used for | Licence |
 |---|---|---|
@@ -16,7 +16,9 @@ The maps, props, textures, sky, sounds, music and interface are made by the game
 ## Models in `public/gear`
 | Files | Source | Author | Licence | Changes |
 |---|---|---|---|---|
-| `man01`, `man03`, `man04` (soldiers and first-person arms) | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, notice below | new pose and skeleton, recoloured, flags and name tapes removed, reduced |
+| `man01`, `man03`, `man04` (soldiers and first-person arms) | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, notice below | new pose and skeleton, recoloured, flags and name tapes removed, reduced; facial shapes joined into blink, mouth, eyes, pain and loose cloth |
+| `face02`, `face05`, `face06` (more faces) | same library | Microsoft | MIT, notice below | head pictures only, fitted to the other bodies, resized |
+| walking, running, sneaking, waiting, being hit: `src/bots/moves.json` | same library (recorded motion), and [Universal Animation Library](https://github.com/J-Ponzo/gltf-universal-animation-library) by Quaternius | Microsoft; Quaternius | MIT, notice below; CC0 | measured by `tools/moves.mjs` and stored as joint curves |
 | `rifle` | [M4A1](https://sketchfab.com/3d-models/m4a1-33107f38b23c45cc8103768c0e961cdf) | TORI106 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | carry handle and front sight removed, split into moving parts, recoloured, textures resized |
 | `pistol` | [Service Pistol](https://polyhaven.com/a/service_pistol) | Mateusz Sadek, Poly Haven | CC0 | split into moving parts, reduced |
 | `sniper` | [Bolt Action Rifle 7.62](https://polyhaven.com/a/bolt_action_rifle_7_62) | Mateusz Sadek, Poly Haven | CC0 | scope and marks removed, recoloured, split |
@@ -31,6 +33,12 @@ The Sable M20 uses the receiver of `rifle` (TORI106, CC BY 4.0) in desert paint;
 | Files | Source | Licence |
 |---|---|---|
 | `rock`, `stonewall`, `gravel`, `sand`, `grass` | [ambientCG](https://ambientcg.com) Rock058, Bricks102, Ground103, Ground054, Ground037, recoloured in the game | CC0 |
+
+## Sounds in `public/sounds`
+| Files | Source | Licence | Changes |
+|---|---|---|---|
+| `guns.pack` (gunshots) | [Free Firearms SFX Library](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) by Ben Jaszczak and helpers | CC0 | cut, cleaned, levelled and mixed by `tools/recordings.py` |
+| `voices.pack` (soldiers shouting) | lines written for this game, spoken by a computer voice: [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Apache-2.0 (voice model), MIT (program); neither is part of the game | made louder and rougher, cut |
 
 ### Microsoft Rocketbox notice
 MIT License. Copyright (c) 2020 Microsoft
